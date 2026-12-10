@@ -12,5 +12,5 @@ coverage/
 playwright-report/
 test-results/
 *.tsbuildinfo
-.wrangler/
+.vercel/
 .DS_Store

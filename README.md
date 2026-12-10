@@ -55,21 +55,22 @@ Open `http://localhost:5173/demo` (or click **Try Live Demo** on the landing pag
 
 ---
 
-## Deploying to Cloudflare Pages
+## Deploying to Vercel
 
-This repository is pre-configured for **Cloudflare Pages** via [wrangler.toml](file:///c:/Users/hp/Desktop/Projects/The%20Lost%20%26%20Found%20Detective/wrangler.toml), [frontend/public/_redirects](file:///c:/Users/hp/Desktop/Projects/The%20Lost%20%26%20Found%20Detective/frontend/public/_redirects), and the `/api/*` proxy function [functions/api/[[path]].ts](file:///c:/Users/hp/Desktop/Projects/The%20Lost%20%26%20Found%20Detective/functions/api/%5B%5Bpath%5D%5D.ts):
+This repository is pre-configured for **Vercel** via [vercel.json](file:///c:/Users/hp/Desktop/Projects/The%20Lost%20%26%20Found%20Detective/vercel.json) and the serverless entrypoint [api/index.ts](file:///c:/Users/hp/Desktop/Projects/The%20Lost%20%26%20Found%20Detective/api/index.ts):
 
-1. **Frontend (Cloudflare Pages):**
-   - Connect your GitHub repository in **Cloudflare Dashboard → Workers & Pages → Create → Pages**.
-   - **Build command:** `npm install --prefix frontend && npm run build --prefix frontend`
-   - **Build output directory:** `frontend/dist`
-   - **Environment Variables:**
-     - `VITE_API_URL=/api/v1`
-     - `BACKEND_API_URL=https://<your-backend-host>` (origin of your deployed Node 24 backend, without `/api/v1`)
-     - `VITE_GOOGLE_MAPS_API_KEY` (optional, HTTP-referrer restricted browser key)
-2. **Backend (Node 24 + SQLite):**
-   - Standard Cloudflare Workers isolates do not support `node:sqlite` or local disk storage, so deploy the Express backend using [backend/Dockerfile](file:///c:/Users/hp/Desktop/Projects/The%20Lost%20%26%20Found%20Detective/backend/Dockerfile) on **Cloudflare Containers** (or any Node 24 container host such as Render, Railway, or Fly.io).
-   - Set `APP_BASE_URL=https://<your-site>.pages.dev`, `CORS_ORIGIN=https://<your-site>.pages.dev`, and optional `GEMINI_API_KEY` / `GOOGLE_MAPS_API_KEY` on the backend host.
+1. Import the repository into Vercel.
+2. In **Project Settings → General**:
+   - **Framework Preset:** `Other` (already enforced via `"framework": null` in `vercel.json`)
+   - **Root Directory:** leave blank (`.`)
+   - **Node.js Version:** `24.x` (required for `node:sqlite`)
+3. Configure Environment Variables in Vercel:
+   - `VITE_API_URL=/api/v1`
+   - `GEMINI_API_KEY` (optional, backend-only; deterministic fallback runs if omitted)
+   - `GEMINI_MODEL=gemini-2.5-flash`
+   - `GOOGLE_MAPS_API_KEY` (optional, server-side geocoding)
+   - `VITE_GOOGLE_MAPS_API_KEY` (optional, HTTP-referrer restricted browser key)
+4. **Serverless Persistence Note:** On Vercel (`VERCEL=1`), SQLite and uploaded images default to `/tmp/detective.db` and `/tmp/uploads` (ephemeral per serverless instance, automatically seeded with `[DEMO]` data on cold start).
 
 ---
 
