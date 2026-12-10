@@ -28,10 +28,7 @@ export function createApp() {
           return;
         }
         const allowed = [env.corsOrigin, env.appBaseUrl];
-        if (
-          allowed.includes(origin) ||
-          (env.isVercel && origin.endsWith('.vercel.app'))
-        ) {
+        if (allowed.includes(origin) || origin.endsWith('.pages.dev')) {
           callback(null, true);
           return;
         }

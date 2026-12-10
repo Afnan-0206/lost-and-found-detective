@@ -11,6 +11,6 @@ backend/uploads/
 coverage/
 playwright-report/
 test-results/
-.vercel/
 *.tsbuildinfo
+.wrangler/
 .DS_Store
