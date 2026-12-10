@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+.env
+*.db
+*.db-shm
+*.db-wal
+backend/data/
+backend/uploads/
+!backend/uploads/.gitkeep
+coverage/
+playwright-report/
+test-results/
+.vercel/
+*.tsbuildinfo
+.DS_Store

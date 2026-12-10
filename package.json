@@ -1,0 +1,31 @@
+{
+  "name": "lost-and-found-detective",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "description": "AI-powered Lost & Found platform with anonymous private case-access links, Gemini Vision, Google Maps integration, and multi-agent recovery.",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend",
+    "dev:backend": "node ./backend/node_modules/tsx/dist/cli.mjs watch backend/src/server.ts",
+    "dev:frontend": "node ./frontend/node_modules/vite/bin/vite.js frontend",
+    "dev": "node ./node_modules/concurrently/dist/bin/concurrently.js -n API,WEB -c cyan,amber \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build": "node ./backend/node_modules/typescript/bin/tsc -p ./backend/tsconfig.json && node ./frontend/node_modules/typescript/bin/tsc -b ./frontend/tsconfig.json && node ./frontend/node_modules/vite/bin/vite.js build frontend",
+    "lint": "node ./node_modules/eslint/bin/eslint.js backend/src frontend/src",
+    "typecheck": "node ./backend/node_modules/typescript/bin/tsc -p ./backend/tsconfig.json --noEmit && node ./frontend/node_modules/typescript/bin/tsc -p ./frontend/tsconfig.json --noEmit",
+    "test": "node ./backend/node_modules/vitest/vitest.mjs run --root backend && node ./frontend/node_modules/vitest/vitest.mjs run --root frontend",
+    "test:coverage": "node ./backend/node_modules/vitest/vitest.mjs run --root backend --coverage",
+    "test:e2e": "node ./node_modules/@playwright/test/cli.js test",
+    "seed": "node ./backend/node_modules/tsx/dist/cli.mjs backend/src/db/seed.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "@playwright/test": "^1.51.0",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.21.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "typescript-eslint": "^8.26.0"
+  }
+}
